@@ -38,17 +38,13 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Company</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/about">
-                  <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-about">
-                    About Us
-                  </a>
+                <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-about">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/services">
-                  <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-services">
-                    Our Services
-                  </a>
+                <Link href="/services" className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-services">
+                  Our Services
                 </Link>
               </li>
               <li>
@@ -57,10 +53,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <Link href="/contact">
-                  <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-contact">
-                    Contact
-                  </a>
+                <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-footer-contact">
+                  Contact
                 </Link>
               </li>
             </ul>

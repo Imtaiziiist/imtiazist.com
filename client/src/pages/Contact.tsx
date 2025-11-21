@@ -10,6 +10,8 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import officeImage from "@assets/generated_images/office_location_exterior.png";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -20,14 +22,30 @@ export default function Contact() {
     message: "",
   });
 
+  const submitMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const res = await apiRequest("POST", "/api/contact", data);
+      return await res.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message sent!",
+        description: "We'll get back to you within 24 hours.",
+      });
+      setFormData({ name: "", email: "", service: "", message: "" });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: error instanceof Error ? error.message : "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    setFormData({ name: "", email: "", service: "", message: "" });
+    submitMutation.mutate(formData);
   };
 
   return (
@@ -112,8 +130,13 @@ export default function Contact() {
                         />
                       </div>
 
-                      <Button type="submit" className="w-full" data-testid="button-contact-submit">
-                        Send Message
+                      <Button 
+                        type="submit" 
+                        className="w-full" 
+                        disabled={submitMutation.isPending}
+                        data-testid="button-contact-submit"
+                      >
+                        {submitMutation.isPending ? "Sending..." : "Send Message"}
                       </Button>
                     </form>
                   </CardContent>
