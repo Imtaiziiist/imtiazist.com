@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Sparkles, Code, Cloud, Users } from "lucide-react";
+import { ArrowRight, Sparkles, Code, Cloud, Users, Repeat } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import heroImage from "@assets/generated_images/hero_background_technology_workspace.png";
@@ -19,7 +19,8 @@ export default function Home() {
           style={{
             backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url(${heroImage})`,
             backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "10% 30%",
           }}
         >
           <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center z-10">
